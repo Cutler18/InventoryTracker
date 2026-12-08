@@ -1,0 +1,123 @@
+
+<!-- Product listing page heading. -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Product Inventory</h2>
+
+    <!-- Navigate to the product creation page. -->
+    <a routerLink="/products/create" class="btn btn-success">
+        + Add Product
+    </a>
+
+</div>
+
+<!-- Display a message while products are loading. -->
+@if (isLoading) {
+    <div class="alert alert-info">
+        Loading products...
+    </div>
+}
+
+<!-- Display an error if an API request fails. -->
+@if (errorMessage) {
+    <div class="alert alert-danger">
+        {{ errorMessage }}
+    </div>
+}
+
+<!-- Display a successful operation message. -->
+@if (successMessage) {
+    <div class="alert alert-success">
+        {{ successMessage }}
+    </div>
+}
+
+<!-- Display a message if the inventory is empty. -->
+@if (!isLoading && !errorMessage && products.length === 0) {
+    <div class="alert alert-warning">
+        No products found in the inventory.
+    </div>
+}
+
+<!-- Display the inventory table when products exist. -->
+@if (products.length > 0) {
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover table-bordered align-middle">
+
+            <!-- Table column headings. -->
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <!-- Dynamically display each product. -->
+            <tbody>
+
+                @for (product of products; track product.id) {
+
+                    <tr>
+                        <td>{{ product.id }}</td>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.description }}</td>
+                        <td>{{ product.quantity }}</td>
+                        <td>{{ product.price | currency:'USD' }}</td>
+
+                        <!-- Display the product's availability. -->
+                        <td>
+                            @if (product.is_active) {
+                                <span class="badge bg-success">
+                                    Active
+                                </span>
+                            } @else {
+                                <span class="badge bg-secondary">
+                                    Inactive
+                                </span>
+                            }
+                        </td>
+
+                        <!-- Product action buttons. -->
+                        <td>
+
+                            <!-- View the selected product. -->
+                            <a
+                                [routerLink]="['/products/details', product.id]"
+                                class="btn btn-primary btn-sm me-2">
+                                Details
+                            </a>
+
+                            <!-- Edit the selected product. -->
+                            <a
+                                [routerLink]="['/products/edit', product.id]"
+                                class="btn btn-warning btn-sm me-2">
+                                Edit
+                            </a>
+
+                            <!-- Delete the selected product. -->
+                            <button
+                                type="button"
+                                class="btn btn-danger btn-sm"
+                                [disabled]="isDeleting"
+                                (click)="deleteProduct(product)">
+                                Delete
+                            </button>
+
+                        </td>
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+}

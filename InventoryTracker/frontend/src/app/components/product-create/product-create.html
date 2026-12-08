@@ -1,0 +1,134 @@
+
+<!-- Page heading. -->
+<h2 class="mb-4">Add New Product</h2>
+
+<!-- Display any error messages. -->
+@if (errorMessage) {
+    <div class="alert alert-danger">
+        {{ errorMessage }}
+    </div>
+}
+
+<!-- Product creation form container. -->
+<div class="card shadow-sm">
+
+    <div class="card-header bg-dark text-white">
+        Product Information
+    </div>
+
+    <div class="card-body">
+
+        <!-- Submit the form through the component. -->
+        <form (ngSubmit)="createProduct()" #productForm="ngForm">
+
+            <!-- Product name input. -->
+            <div class="mb-3">
+                <label for="name" class="form-label">
+                    Product Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    class="form-control"
+                    [(ngModel)]="product.name"
+                    required>
+            </div>
+
+            <!-- Product description input. -->
+            <div class="mb-3">
+                <label for="description" class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    class="form-control"
+                    rows="4"
+                    [(ngModel)]="product.description"
+                    required>
+                </textarea>
+            </div>
+
+            <!-- Product quantity input. -->
+            <div class="mb-3">
+                <label for="quantity" class="form-label">
+                    Quantity
+                </label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    class="form-control"
+                    [(ngModel)]="product.quantity"
+                    min="0"
+                    step="1"
+                    required>
+            </div>
+
+            <!-- Product price input. -->
+            <div class="mb-3">
+                <label for="price" class="form-label">
+                    Price
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">$</span>
+
+                    <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        class="form-control"
+                        [(ngModel)]="product.price"
+                        min="0"
+                        step="0.01"
+                        required>
+
+                </div>
+            </div>
+
+            <!-- Product active status checkbox. -->
+            <div class="form-check mb-4">
+
+                <input
+                    type="checkbox"
+                    id="is_active"
+                    name="is_active"
+                    class="form-check-input"
+                    [(ngModel)]="product.is_active">
+
+                <label for="is_active" class="form-check-label">
+                    Active Product
+                </label>
+
+            </div>
+
+            <!-- Form submission button. -->
+            <button
+                type="submit"
+                class="btn btn-success me-2"
+                [disabled]="productForm.invalid || isSubmitting">
+
+                @if (isSubmitting) {
+                    Saving Product...
+                } @else {
+                    Create Product
+                }
+
+            </button>
+
+            <!-- Cancel and return to the inventory. -->
+            <a routerLink="/products" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,61 @@
+
+<!-- Page heading. -->
+<h2 class="mb-4">Product Details</h2>
+
+<!-- Display the loading status. -->
+@if (isLoading) {
+    <div class="alert alert-info">
+        Loading product details...
+    </div>
+}
+
+<!-- Display any error messages. -->
+@if (errorMessage) {
+    <div class="alert alert-danger">
+        {{ errorMessage }}
+    </div>
+}
+
+<!-- Display the selected product. -->
+@if (product) {
+
+    <div class="card shadow-sm">
+
+        <!-- Display the product name. -->
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">{{ product.name }}</h4>
+        </div>
+
+        <!-- Display the product information. -->
+        <div class="card-body">
+
+            <p><strong>Product ID:</strong> {{ product.id }}</p>
+
+            <p><strong>Description:</strong> {{ product.description }}</p>
+
+            <p><strong>Quantity:</strong> {{ product.quantity }}</p>
+
+            <p><strong>Price:</strong> {{ product.price | currency:'USD' }}</p>
+
+            <p><strong>Date Added:</strong> {{ product.date_added | date:'mediumDate' }}</p>
+
+            <!-- Display the product status. -->
+            <p>
+                <strong>Status:</strong>
+
+                @if (product.is_active) {
+                    <span class="badge bg-success">Active</span>
+                } @else {
+                    <span class="badge bg-secondary">Inactive</span>
+                }
+            </p>
+
+        </div>
+
+    </div>
+}
+
+<!-- Return to the product listing page. -->
+<a routerLink="/products" class="btn btn-secondary mt-3">
+    Back to Products
+</a>

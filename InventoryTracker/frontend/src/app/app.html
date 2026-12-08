@@ -1,0 +1,45 @@
+
+<!-- Main application navigation bar. -->
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+
+        <!-- Application brand. -->
+        <a class="navbar-brand" routerLink="/">
+            InventoryTracker
+        </a>
+
+        <!-- Application navigation links. -->
+        <ul class="navbar-nav flex-row gap-3">
+
+            <!-- Home page navigation. -->
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/">
+                    Home
+                </a>
+            </li>
+
+            <!-- Product listing navigation. -->
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/products">
+                    Products
+                </a>
+            </li>
+
+            <!-- Product creation navigation. -->
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/products/create">
+                    Add Product
+                </a>
+            </li>
+
+        </ul>
+    </div>
+</nav>
+
+<!-- Main application content area. -->
+<main class="container mt-4">
+
+    <!-- Angular displays routed components here. -->
+    <router-outlet></router-outlet>
+
+</main>

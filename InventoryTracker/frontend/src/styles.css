@@ -1,0 +1,10 @@
+
+/* Import the Bootstrap stylesheet. */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Apply global styling to the application. */
+body {
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
